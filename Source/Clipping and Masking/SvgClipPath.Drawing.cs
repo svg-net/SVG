@@ -30,6 +30,9 @@ namespace Svg
             if (ClipPathUnits == SvgCoordinateUnits.ObjectBoundingBox)
             {
                 result = (GraphicsPath)_path.Clone();
+                if (Transforms != null)
+                    using (var transform = Transforms.GetMatrix())
+                        result.Transform(transform);
                 using (var transform = new Matrix())
                 {
                     var bounds = owner.Bounds;
@@ -39,7 +42,11 @@ namespace Svg
                 }
             }
 
-            return new Region(result);
+            var region = new Region(result);
+            if (ClipPathUnits != SvgCoordinateUnits.ObjectBoundingBox && Transforms != null)
+                using (var transform = Transforms.GetMatrix())
+                    region.Transform(transform);
+            return region;
         }
 
         /// <summary>

@@ -17,6 +17,8 @@ namespace Svg.Css
         {
             if (_elementFactory.AvailableElementsDictionary.TryGetValue(name, out var types))
             {
+                if (name == "svg")
+                    return nodes => nodes.Where(n => n is SvgDocument || types.Contains(n.GetType()));
                 return nodes => nodes.Where(n => types.Contains(n.GetType()));
             }
             return nodes => Enumerable.Empty<SvgElement>();
