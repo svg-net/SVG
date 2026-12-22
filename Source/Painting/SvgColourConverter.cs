@@ -92,7 +92,7 @@ namespace Svg
                         int start = colour.IndexOf("(", StringComparison.InvariantCulture) + 1;
 
                         //get the values from the RGB string
-                        string[] values = colour.Substring(start, colour.IndexOf(")", StringComparison.InvariantCulture) - start).Split(new char[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        string[] values = colour.Substring(start, colour.IndexOf(")", StringComparison.InvariantCulture) - start).Split(new char[] { ',', ' ', '/' }, StringSplitOptions.RemoveEmptyEntries);
                         if (values[1].EndsWith("%", StringComparison.InvariantCulture))
                         {
                             values[1] = values[1].TrimEnd('%');
@@ -107,6 +107,17 @@ namespace Svg
                         double l = double.Parse(values[2], CultureInfo.InvariantCulture) / 100.0;
                         // Convert the HSL color to an RGB color
                         Color colorpart = Hsl2Rgb(h, s, l);
+                        if (values.Length > 3)
+                        {
+                            var alphaString = values[3];
+                            var percentage = alphaString.EndsWith("%", StringComparison.InvariantCulture);
+                            if (decimal.TryParse(alphaString.TrimEnd('%'), NumberStyles.Number, CultureInfo.InvariantCulture, out var alpha))
+                            {
+                                if (percentage)
+                                    alpha /= 100;
+                                colorpart = Color.FromArgb((int)Math.Round(Math.Max(0, Math.Min(1, alpha)) * 255), colorpart);
+                            }
+                        }
                         return colorpart;
                     }
                     catch
