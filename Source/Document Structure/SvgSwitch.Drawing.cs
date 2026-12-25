@@ -1,4 +1,5 @@
 #if !NO_SDC
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
@@ -8,7 +9,7 @@ namespace Svg
 {
     public partial class SvgSwitch : SvgVisualElement
     {
-        private readonly string _systemLanguageName = CultureInfo.CurrentCulture.Name.ToLower();
+        private readonly string _systemLanguageName = CultureInfo.CurrentCulture.Name;
         private readonly string _systemLanguageShortName = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
 
         /// <summary>
@@ -76,7 +77,8 @@ namespace Svg
                     if (element.CustomAttributes.ContainsKey("systemLanguage"))
                     {
                         var languages = element.CustomAttributes["systemLanguage"].Split(',');
-                        if (!languages.Contains(_systemLanguageName) && !languages.Contains(_systemLanguageShortName))
+                        if (!languages.Contains(_systemLanguageName, StringComparer.OrdinalIgnoreCase) &&
+                            !languages.Contains(_systemLanguageShortName, StringComparer.OrdinalIgnoreCase))
                         {
                             continue;
                         }
