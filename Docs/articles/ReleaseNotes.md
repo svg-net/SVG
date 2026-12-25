@@ -1,6 +1,11 @@
 # SVG.NET Release Notes
 The release versions are NuGet releases.
 
+## Unreleased
+
+### Fixes
+* Use culture-independent casing for SVG enum values, generic font names, baseline shifts and language tag comparisons. (see [PR #1226](https://github.com/svg-net/SVG/pull/1226))
+
 ## [Version 3.4.8](https://www.nuget.org/packages/Svg/3.4.8)  (2026-07-22)
 
 ### Changes
