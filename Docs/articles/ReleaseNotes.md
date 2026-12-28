@@ -5,6 +5,7 @@ The release versions are NuGet releases.
 
 ### Fixes
 * Use culture-independent casing for SVG enum values, generic font names, baseline shifts and language tag comparisons. (see [PR #1226](https://github.com/svg-net/SVG/pull/1226))
+* Draw a solid line if all values of `stroke-dasharray` are zero. (see [PR #1229](https://github.com/svg-net/SVG/pull/1229))
 
 ## [Version 3.4.8](https://www.nuget.org/packages/Svg/3.4.8)  (2026-07-22)
 

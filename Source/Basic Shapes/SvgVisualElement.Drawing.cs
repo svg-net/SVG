@@ -219,7 +219,8 @@ namespace Svg
                         {
                             using (var pen = new Pen(brush, strokeWidth))
                             {
-                                if (StrokeDashArray != null && StrokeDashArray.Count > 0)
+                                // a dash array with only zeros means a solid line
+                                if (StrokeDashArray != null && StrokeDashArray.Any(u => u.Value > 0f))
                                 {
                                     var strokeDashArray = StrokeDashArray;
                                     if (strokeDashArray.Count % 2 != 0)
