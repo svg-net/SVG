@@ -62,7 +62,10 @@ namespace Svg
 
         internal virtual IEnumerable<ISvgNode> GetContentNodes()
         {
-            return (this.Nodes == null || this.Nodes.Count < 1 ? this.Children.OfType<ISvgNode>().Where(o => !(o is ISvgDescriptiveElement)) : this.Nodes);
+            return (this.Nodes == null || this.Nodes.Count < 1
+                ? this.Children.OfType<ISvgNode>()
+                : this.Nodes)
+                .Where(o => !(o is ISvgDescriptiveElement));
         }
         protected virtual GraphicsPath GetBaselinePath(ISvgRenderer renderer)
         {
